@@ -1,0 +1,2675 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Jaan — A Love Written in Silence, Distance & Duas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Georgia:ital@0;1&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===================================
+           GLOBAL STYLES & VARIABLES
+           =================================== */
+
+        :root {
+            --color-dark: #0f0f0f;
+            --color-light: #f5f5f5;
+            --color-pink: #ffb6c1;
+            --color-red: #ff4d6d;
+            --color-gold: #ffd700;
+            --font-serif: 'Playfair Display', serif;
+            --font-body: 'Lora', serif;
+            --transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===================================
+           ENTRY SCREEN ANIMATION
+           =================================== */
+
+        .entry-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--color-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease-out 4.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            100% {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        .entry-container {
+            position: relative;
+            text-align: center;
+        }
+
+        /* Bloom Animation */
+        .bloom-container {
+            margin-bottom: 3rem;
+            animation: bloomPulse 1.5s ease-in-out 0.5s;
+        }
+
+        .flower-bloom {
+            filter: drop-shadow(0 0 30px rgba(255, 182, 193, 0.6));
+            animation: bloomSpin 6s linear 0.5s infinite;
+        }
+
+        .petal {
+            transform-origin: 100px 100px;
+            animation: petalBurst 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes petalBurst {
+            0% {
+                opacity: 0;
+                transform: scale(0) translate(0, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translate(0, 0);
+            }
+        }
+
+        @keyframes bloomSpin {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        @keyframes bloomPulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .bloom-center {
+            animation: centerGlow 2s ease-in-out 0.5s infinite;
+        }
+
+        @keyframes centerGlow {
+            0%, 100% {
+                r: 8px;
+                opacity: 1;
+            }
+            50% {
+                r: 12px;
+                opacity: 0.7;
+            }
+        }
+
+        /* Floating Petals */
+        .floating-petals {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .petal-float {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 182, 193, 0.6);
+            border-radius: 50%;
+            animation: floatDown 8s ease-in infinite;
+            top: -20px;
+        }
+
+        @keyframes floatDown {
+            0% {
+                top: -20px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+            }
+        }
+
+        /* Entry Text */
+        .entry-text {
+            animation: textReveal 1.2s ease-out 1s both;
+        }
+
+        @keyframes textReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .entry-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            color: var(--color-light);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(255, 182, 193, 0.3);
+        }
+
+        .entry-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: rgba(255, 182, 193, 0.9);
+            font-style: italic;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .entry-divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--color-pink), transparent);
+            margin: 2rem auto;
+            animation: expandWidth 1.5s ease-out 1.2s both;
+        }
+
+        @keyframes expandWidth {
+            0% {
+                width: 0;
+            }
+            100% {
+                width: 80px;
+            }
+        }
+
+        .entry-instruction {
+            font-size: 0.95rem;
+            color: rgba(255, 182, 193, 0.7);
+            margin-top: 2rem;
+            animation: pulse-text 2s ease-in-out 2s infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ===================================
+           MUSIC CONTROL
+           =================================== */
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.8);
+            padding: 10px 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .music-btn {
+            background: none;
+            border: none;
+            color: var(--color-pink);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 5px 10px;
+        }
+
+        .music-btn:hover {
+            color: var(--color-red);
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+        }
+
+        .music-status {
+            font-size: 0.85rem;
+            color: rgba(255, 182, 193, 0.7);
+        }
+
+        /* ===================================
+           MAIN STORY CONTAINER
+           =================================== */
+
+        .story-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        /* Floating Hearts Background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-hearts::before,
+        .floating-hearts::after {
+            content: '♡';
+            position: absolute;
+            font-size: clamp(1rem, 3vw, 2rem);
+            color: rgba(255, 182, 193, 0.15);
+            animation: float-heart 15s infinite;
+        }
+
+        .floating-hearts::before {
+            left: 10%;
+            top: 20%;
+            animation-duration: 20s;
+            animation-delay: 0s;
+        }
+
+        .floating-hearts::after {
+            right: 10%;
+            top: 60%;
+            animation-duration: 25s;
+            animation-delay: 2s;
+        }
+
+        @keyframes float-heart {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* ===================================
+           CHAPTER STYLES
+           =================================== */
+
+        .chapter {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            opacity: 0;
+            animation: chapterFade 1s ease-out forwards;
+            z-index: 10;
+        }
+
+        @keyframes chapterFade {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chapter-card {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            border-radius: 20px;
+            padding: clamp(2rem, 5vw, 3.5rem);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(255, 77, 109, 0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 182, 193, 0.5), transparent);
+        }
+
+        .chapter-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 182, 193, 0.4);
+            box-shadow: 0 8px 32px rgba(255, 77, 109, 0.2);
+        }
+
+        /* Chapter Label */
+        .chapter-label {
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--color-pink);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Chapter Title */
+        .chapter-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--color-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(255, 182, 193, 0.15);
+        }
+
+        /* Chapter Content */
+        .chapter-content {
+            font-size: clamp(1rem, 1.2vw, 1.1rem);
+            line-height: 1.9;
+            color: rgba(245, 245, 245, 0.9);
+        }
+
+        .chapter-content p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+        }
+
+        .chapter-content h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--color-pink);
+            margin: 2.5rem 0 1.5rem 0;
+            margin-top: 3rem;
+        }
+
+        .chapter-content h3:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Dua Lines */
+        .dua-line {
+            font-style: italic;
+            color: rgba(255, 182, 193, 0.8);
+            padding: 1.5rem 1.5rem;
+            border-left: 3px solid var(--color-pink);
+            background: rgba(255, 182, 193, 0.05);
+            margin: 2rem 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--color-pink);
+            font-size: 1.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        /* ===================================
+           ENDING STYLES
+           =================================== */
+
+        .ending-card {
+            position: relative;
+        }
+
+        .final-message {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--color-pink);
+            margin-top: 2rem;
+            font-style: italic;
+        }
+
+        .final-signature {
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .floating-petals-ending {
+            position: absolute;
+            width: 100%;
+            height: 500px;
+            bottom: -250px;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .petal-ending {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 182, 193, 0.4);
+            border-radius: 50%;
+            animation: floatDownEnd 6s ease-in forwards;
+        }
+
+        @keyframes floatDownEnd {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(400px);
+            }
+        }
+
+        /* ===================================
+           FINAL SCREEN
+           =================================== */
+
+        .final-screen {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), rgba(255, 77, 109, 0.05));
+            padding: 40px 20px;
+            text-align: center;
+            animation: finalFade 1.5s ease-out 5s both;
+        }
+
+        @keyframes finalFade {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .final-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.3), transparent);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        .final-text {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+        }
+
+        .final-quote {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--color-light);
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--color-pink);
+            margin: 2rem auto;
+            animation: expandWidth 2s ease-out forwards;
+        }
+
+        .final-thank-you {
+            font-size: 1.1rem;
+            color: rgba(255, 182, 193, 0.8);
+            font-style: italic;
+        }
+
+        /* ===================================
+           RESPONSIVE DESIGN
+           =================================== */
+
+        @media (max-width: 768px) {
+            .chapter {
+                padding: 60px 15px;
+                min-height: auto;
+            }
+
+            .chapter-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .entry-title {
+                font-size: 2.5rem;
+            }
+
+            .entry-subtitle {
+                font-size: 1rem;
+            }
+
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+
+            .music-control {
+                top: 15px;
+                right: 15px;
+                font-size: 0.8rem;
+            }
+
+            .dua-line {
+                padding: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .entry-title {
+                font-size: 2rem;
+            }
+
+            .entry-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .chapter {
+                padding: 40px 10px;
+            }
+
+            .chapter-card {
+                padding: 1.5rem 1rem;
+                border-radius: 15px;
+            }
+
+            .chapter-label {
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+            }
+
+            .chapter-title {
+                font-size: 1.5rem;
+            }
+
+            .chapter-content {
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+            .chapter-content h3 {
+                font-size: 1.2rem;
+                margin-top: 1.5rem;
+            }
+
+            .dua-line {
+                padding: 1rem;
+                font-size: 0.95rem;
+            }
+
+            .scroll-indicator {
+                font-size: 1.2rem;
+            }
+
+            .final-quote {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ===================================
+           ACCESSIBILITY
+           =================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 182, 193, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 182, 193, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 182, 193, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- ENTRY ANIMATION SCREEN -->
+    <div id="entryScreen" class="entry-screen">
+        <div class="entry-container">
+            <div class="bloom-container">
+                <svg class="flower-bloom" viewBox="0 0 200 200" width="200" height="200">
+                    <circle cx="100" cy="100" r="8" fill="#ffb6c1" class="bloom-center"/>
+                    <g class="petal" style="animation-delay: 0s;">
+                        <ellipse cx="100" cy="40" rx="12" ry="25" fill="#ffb6c1" opacity="0.8" transform="rotate(0 100 100)"/>
+                    </g>
+                    <g class="petal" style="animation-delay: 0.1s;">
+                        <ellipse cx="100" cy="40" rx="12" ry="25" fill="#fff" opacity="0.7" transform="rotate(72 100 100)"/>
+                    </g>
+                    <g class="petal" style="animation-delay: 0.2s;">
+                        <ellipse cx="100" cy="40" rx="12" ry="25" fill="#ffb6c1" opacity="0.8" transform="rotate(144 100 100)"/>
+                    </g>
+                    <g class="petal" style="animation-delay: 0.3s;">
+                        <ellipse cx="100" cy="40" rx="12" ry="25" fill="#fff" opacity="0.7" transform="rotate(216 100 100)"/>
+                    </g>
+                    <g class="petal" style="animation-delay: 0.4s;">
+                        <ellipse cx="100" cy="40" rx="12" ry="25" fill="#ffb6c1" opacity="0.8" transform="rotate(288 100 100)"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="floating-petals">
+                <div class="petal-float" style="left: 20%; animation-delay: 0s;"></div>
+                <div class="petal-float" style="left: 40%; animation-delay: 1s;"></div>
+                <div class="petal-float" style="left: 60%; animation-delay: 2s;"></div>
+                <div class="petal-float" style="left: 80%; animation-delay: 1.5s;"></div>
+            </div>
+
+            <div class="entry-text">
+                <h1 class="entry-title">To My Jaan</h1>
+                <p class="entry-subtitle">A Love Written in Silence, Distance & Duas</p>
+                <div class="entry-divider"></div>
+                <p class="entry-instruction">Scroll to Begin</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MUSIC CONTROL -->
+    <div class="music-control">
+        <button id="musicToggle" class="music-btn" title="Toggle Music">
+            <span class="music-icon">♪</span>
+        </button>
+        <span class="music-status">Music: ON</span>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="story-container">
+        <div class="floating-hearts"></div>
+
+        <!-- PROLOGUE -->
+        <section class="chapter prologue-section" data-chapter="prologue">
+            <div class="chapter-card">
+                <div class="chapter-label">PROLOGUE</div>
+                <h2 class="chapter-title">The Story That Allah Wrote Before Either Of Us Knew It Existed</h2>
+                
+                <div class="chapter-content">
+                    <p>My jaan,</p>
+
+                    <p>If you are reading this, then today is your birthday.</p>
+
+                    <p>The world is celebrating the day you were born.</p>
+
+                    <p>I am celebrating something much bigger.</p>
+
+                    <p>I am celebrating the day Allah decided to send the woman who would completely change the meaning of my life.</p>
+
+                    <p>Before anything else, before birthdays, before love, before memories, before promises, before dreams, before London, before Bangladesh, before our countless video calls, before every smile you unknowingly placed inside my heart, I want to begin somewhere even earlier.</p>
+
+                    <p>I want to begin with Allah.</p>
+
+                    <p>Because I truly believe that no love reaches two hearts unless our Creator allows it.</p>
+
+                    <p>Sometimes I wonder if Allah smiled at our story long before we ever understood it ourselves.</p>
+
+                    <p>Maybe while I was living my ordinary life and you were living yours, He already knew that one day there would be a boy who could not sleep without hearing your voice, and a girl whose smile would become the answer to prayers that boy had not even learned to make yet.</p>
+
+                    <p>Maybe while I was memorizing His beautiful Book, trying to fill my heart with His words one verse at a time, He was quietly writing another story beside it.</p>
+
+                    <p>Not replacing the Qur'an in my heart, because nothing ever could.</p>
+
+                    <p>But teaching me that love, when it leads you closer to Him, is one of His most beautiful gifts.</p>
+
+                    <p>There is something I need you to know before you continue reading this book.</p>
+
+                    <p>This is not a birthday message.</p>
+
+                    <p>This is not a collection of sweet words.</p>
+
+                    <p>This is not something I wrote because the calendar told me today is your birthday.</p>
+
+                    <p>If that were the reason, I would have written only a few paragraphs, wished you a happy birthday, and ended it there.</p>
+
+                    <p>But my heart refused.</p>
+
+                    <p>Because there has never been a day when only a few paragraphs could explain what you mean to me.</p>
+
+                    <p>This book is made from every thought I never knew how to say.</p>
+
+                    <p>Every smile I kept to myself while looking at your face.</p>
+
+                    <p>Every silent prayer after salah.</p>
+
+                    <p>Every moment I missed you without telling you because I did not want you to worry.</p>
+
+                    <p>Every dream that quietly began including you before I even realized it.</p>
+
+                    <p>Every fear.</p>
+
+                    <p>Every hope.</p>
+
+                    <p>Every promise.</p>
+
+                    <p>Every piece of my heart.</p>
+
+                    <p>This book is my heart.</p>
+
+                    <p>If my heart had pages, these would be them.</p>
+
+                    <p>Sometimes I think about the first time I truly understood what missing someone feels like.</p>
+
+                    <p>People often speak about missing someone as if it is only sadness.</p>
+
+                    <p>I do not think that is true anymore.</p>
+
+                    <p>Missing you taught me that love can exist even when two people are separated by countries, oceans, and time zones.</p>
+
+                    <p>Missing you taught me that distance is measured by maps, but closeness is measured by hearts.</p>
+
+                    <p>Bangladesh and London are separated by thousands of kilometers.</p>
+
+                    <p>Yet somehow, there were nights when you felt closer to me than people standing in the same room.</p>
+
+                    <p>How beautiful is that?</p>
+
+                    <p>How beautiful is the plan of Allah?</p>
+
+                    <p>How beautiful is the way He teaches two hearts that love is never limited by geography?</p>
+
+                    <p>There is another reason I wanted this book to begin with Allah.</p>
+
+                    <p>One day, when we are older, I hope we will read these pages together and remember that the strongest part of our relationship was never simply that we loved each other.</p>
+
+                    <p>It was that we wanted our love to bring us closer to the One who created us.</p>
+
+                    <p>I want our home to begin with Bismillah.</p>
+
+                    <p>I want our mornings to begin with Fajr.</p>
+
+                    <p>I want our evenings to end with gratitude.</p>
+
+                    <p>I want our children, our Musa, to grow up hearing the Qur'an before they hear the noise of the world.</p>
+
+                    <p>I want our family to know that the greatest blessing inside our home was never money, never comfort, never success.</p>
+
+                    <p>It was Allah.</p>
+
+                    <p>And then, after Him, it was each other.</p>
+
+                    <p>Tomorrow, by the mercy of Allah, I will stand as a Hafiz.</p>
+
+                    <p>People will congratulate me.</p>
+
+                    <p>Some will say they are proud.</p>
+
+                    <p>Some will shake my hand.</p>
+
+                    <p>Some will smile.</p>
+
+                    <p>But if I am honest, there is something even more precious than hearing congratulations.</p>
+
+                    <p>It is knowing that somewhere in London is a girl who proudly says, "My husband is a Hafiz."</p>
+
+                    <p>Those words have carried me more than you know.</p>
+
+                    <p>They reminded me that I wanted to become a man worthy of leading a family with faith, mercy, patience, and kindness.</p>
+
+                    <p>Not because I am perfect.</p>
+
+                    <p>I am not.</p>
+
+                    <p>But because loving you has made me want to become better every single day.</p>
+
+                    <p>That is one of the greatest gifts you have ever given me without even realizing it.</p>
+
+                    <p>You never demanded perfection.</p>
+
+                    <p>You inspired growth.</p>
+
+                    <p>That is a rare kind of love.</p>
+
+                    <p>As you continue reading these pages, you will discover memories you already know and emotions you may never have realized I was carrying.</p>
+
+                    <p>Some chapters will make you smile.</p>
+
+                    <p>Some may make your eyes fill with tears.</p>
+
+                    <p>Some will remind you of nights that seemed ordinary but quietly became unforgettable.</p>
+
+                    <p>Some will tell you about dreams that exist only because you became part of them.</p>
+
+                    <p>Every page has one purpose.</p>
+
+                    <p>To tell you something I hope you never forget.</p>
+
+                    <p>You have been deeply loved.</p>
+
+                    <p>Not for one birthday.</p>
+
+                    <p>Not for one year.</p>
+
+                    <p>Not because of a beautiful photograph or a perfect moment.</p>
+
+                    <p>You have been loved in ordinary conversations.</p>
+
+                    <p>In late night video calls.</p>
+
+                    <p>In moments of silence.</p>
+
+                    <p>In whispered duas.</p>
+
+                    <p>In smiles that nobody else noticed.</p>
+
+                    <p>In memories that looked small to everyone else but became priceless to me.</p>
+
+                    <p>If, years from now, you ever wonder whether someone truly loved you with everything he had, I hope you return to these pages.</p>
+
+                    <p>I hope you hear my voice in every sentence.</p>
+
+                    <p>I hope you remember that every chapter was written with gratitude to Allah for allowing our paths to cross.</p>
+
+                    <p>Because if there is one truth I want this entire book to carry from the first page to the last, it is this.</p>
+
+                    <p>Some people spend their whole lives searching for a place where their heart feels understood.</p>
+
+                    <p>By the mercy of Allah, I found mine.</p>
+
+                    <p>It was never a city.</p>
+
+                    <p>It was never a house.</p>
+
+                    <p>It was never a country.</p>
+
+                    <p>It was you.</p>
+
+                    <p>Happy Birthday, my jaan.</p>
+
+                    <p>This is only the beginning of our story.</p>
+
+                    <p class="dua-line">*Ya Allah, bless this love. Bless the distance that taught us its value. Bless the person who holds my heart. And if it is Your will, grant us a lifetime of mornings waking up to each other, years of building together, decades of remembering this moment and knowing how far we've come.*</p>
+                </div>
+
+                <div class="scroll-indicator">↓</div>
+            </div>
+        </section>
+
+        <!-- CHAPTER ONE -->
+        <section class="chapter chapter-one" data-chapter="one">
+            <div class="chapter-card">
+                <div class="chapter-label">CHAPTER ONE</div>
+                <h2 class="chapter-title">Before I Knew My Heart Was Choosing You</h2>
+                
+                <div class="chapter-content">
+                    <p>The funny thing is that when people look at us today, they see two people deeply in love.</p>
+
+                    <p>They see our laughter.</p>
+
+                    <p>They see our happiness.</p>
+
+                    <p>They see the little ways we care for one another.</p>
+
+                    <p>They see the smiles that appear whenever we hear each other's names.</p>
+
+                    <p>But they do not know the journey that brought us here.</p>
+
+                    <p>They do not know that there was a time when I never imagined my heart would one day belong to you.</p>
+
+                    <p>They do not know that the same girl who once sat in my room, laughing and talking as though it were any ordinary day, would later become the first person I wanted to speak to every morning and the last person I wanted to hear before closing my eyes at night.</p>
+
+                    <p>Life has a beautiful way of hiding miracles inside ordinary moments.</p>
+
+                    <p>When you were sitting there beside me, I never thought I was living memories that I would replay thousands of times in my head after you returned to London.</p>
+
+                    <p>I never imagined that one day I would miss hearing your footsteps.</p>
+
+                    <p>I never imagined I would remember the smallest expressions on your face.</p>
+
+                    <p>I never imagined that even the silence we shared would become something I wished I could experience again.</p>
+
+                    <p>If someone had told me then that one day I would write an entire book about you, I would probably have laughed.</p>
+
+                    <p>Yet here I am.</p>
+
+                    <p>Writing page after page.</p>
+
+                    <p>Not because I have nothing else to do.</p>
+
+                    <p>But because my heart has collected so many feelings that it would be unfair to let them disappear without telling you.</p>
+
+                    <p>There are nights when I stare at the ceiling long after our call has ended.</p>
+
+                    <p>Not because I cannot sleep.</p>
+
+                    <p>But because my heart is still with you.</p>
+
+                    <p>Sometimes I replay your laugh in my mind.</p>
+
+                    <p>Sometimes I remember the way your eyes soften whenever you smile.</p>
+
+                    <p>Sometimes I remember the tiny moments that nobody else would ever notice.</p>
+
+                    <p>The way you say my name.</p>
+
+                    <p>The way you call me.</p>
+
+                    <p>The way your voice changes when you are excited.</p>
+
+                    <p>The way you become quiet whenever something is bothering you even before you tell me.</p>
+
+                    <p>I notice all of it.</p>
+
+                    <p>Maybe not perfectly.</p>
+
+                    <p>Maybe I still miss things.</p>
+
+                    <p>But I promise you that I have never stopped paying attention to the woman I love.</p>
+
+                    <p>You have become a part of my everyday life in ways I never expected.</p>
+
+                    <p>Every notification makes me wonder if it is you.</p>
+
+                    <p>Every beautiful sunset makes me wish you were beside me.</p>
+
+                    <p>Every achievement feels incomplete until I tell you about it.</p>
+
+                    <p>Every difficult day becomes easier because somewhere in this world there is someone who genuinely cares whether I smiled today.</p>
+
+                    <p>That someone is you.</p>
+
+                    <p>You have become the first person I want to make proud.</p>
+
+                    <p>Tomorrow, when I walk toward my Hifz graduation, people will see a young man receiving congratulations.</p>
+
+                    <p>What they will not see are the countless moments behind that achievement.</p>
+
+                    <p>The late nights.</p>
+
+                    <p>The effort.</p>
+
+                    <p>The duas.</p>
+
+                    <p>The days when I felt exhausted.</p>
+
+                    <p>The moments when I questioned myself.</p>
+
+                    <p>And through all of those moments, I carried something precious with me.</p>
+
+                    <p>The thought that somewhere in London was a girl who believed in me.</p>
+
+                    <p>A girl who smiled every time she imagined introducing me by saying, "My husband is a Hafiz."</p>
+
+                    <p>Do you know what that did to my heart?</p>
+
+                    <p>It made me want to become a better man.</p>
+
+                    <p>Not only a better Hafiz.</p>
+
+                    <p>A better husband.</p>
+
+                    <p>A better son.</p>
+
+                    <p>A better father.</p>
+
+                    <p>A better Muslim.</p>
+
+                    <p>A better human being.</p>
+
+                    <p>Because if Allah blesses me with the opportunity to spend my life beside you, I never want you to regret choosing me.</p>
+
+                    <p>I want to become the kind of man who makes you feel safe.</p>
+
+                    <p>The kind of husband who still opens the car door after twenty years of marriage.</p>
+
+                    <p>The kind of husband who still sends you random messages telling you how beautiful you are even when we are old enough to have grandchildren.</p>
+
+                    <p>The kind of husband who thanks Allah every single day for allowing him to love the same woman a little more than he did yesterday.</p>
+
+                    <p>I know life will never be perfect.</p>
+
+                    <p>We will disagree.</p>
+
+                    <p>We will become tired.</p>
+
+                    <p>We will make mistakes.</p>
+
+                    <p>We will have difficult days.</p>
+
+                    <p>But I pray we never stop choosing each other.</p>
+
+                    <p>I pray we never allow pride to become louder than love.</p>
+
+                    <p>I pray we never sleep while carrying anger inside our hearts.</p>
+
+                    <p>I pray that whenever life becomes heavy, we remember that Allah brought us together for a reason greater than ourselves.</p>
+
+                    <p>Because I do not want a love that lasts only while everything is easy.</p>
+
+                    <p>I want the kind of love that survives every storm because it was built upon faith, patience, forgiveness, and the mercy of Allah.</p>
+
+                    <p>If one day Allah blesses us with our little Musa, I hope he grows up watching the way I look at you.</p>
+
+                    <p>I hope he learns that loving his mother is one of the greatest responsibilities Allah entrusted to his father.</p>
+
+                    <p>I hope he learns that strength is found in kindness.</p>
+
+                    <p>That leadership begins with mercy.</p>
+
+                    <p>That a home becomes beautiful when it is filled with the remembrance of Allah and the laughter of the people you love.</p>
+
+                    <p>Those are the dreams that live quietly inside my heart.</p>
+
+                    <p>And every single one of them begins with you.</p>
+
+                    <p>Before this story takes you back to where everything truly began, I need you to know one last thing.</p>
+
+                    <p>Everything you are about to read is true.</p>
+
+                    <p>Every memory.</p>
+
+                    <p>Every prayer.</p>
+
+                    <p>Every promise.</p>
+
+                    <p>Every dream.</p>
+
+                    <p>Every tear.</p>
+
+                    <p>Every smile.</p>
+
+                    <p>Every word.</p>
+
+                    <p>They all belong to you.</p>
+
+                    <p>Because you have always belonged to the most beautiful part of my heart.</p>
+
+                    <p>My jaan, there is something I have never told you properly.</p>
+
+                    <p>Not because I wanted to hide it.</p>
+
+                    <p>But because some feelings are so deep that they never seem to fit inside ordinary conversations.</p>
+
+                    <p>Every time I tried to explain them, words felt too small.</p>
+
+                    <p>How could I tell you that somewhere between our ordinary conversations, you quietly became extraordinary?</p>
+
+                    <p>How could I explain that somewhere between a simple "Have you eaten?" and a "Goodnight, my love," my entire world slowly started revolving around you?</p>
+
+                    <p>Love does not always arrive like a storm.</p>
+
+                    <p>Sometimes it arrives like Fajr.</p>
+
+                    <p>Quiet.</p>
+
+                    <p>Gentle.</p>
+
+                    <p>Soft.</p>
+
+                    <p>Before you realize it, darkness has disappeared.</p>
+
+                    <p>That is exactly what happened to me.</p>
+
+                    <p>You did not enter my life with fireworks.</p>
+
+                    <p>You entered my life with peace.</p>
+
+                    <p>My shunamoni, you became the kind of peace I had never experienced before.</p>
+
+                    <p>There are people who make life exciting.</p>
+
+                    <p>Then there are people who make life feel safe.</p>
+
+                    <p>You became both.</p>
+
+                    <p>I know people often say that long distance relationships are difficult.</p>
+
+                    <p>They say they are lonely.</p>
+
+                    <p>They say they are painful.</p>
+
+                    <p>They say they rarely survive.</p>
+
+                    <p>Maybe they are right for some people.</p>
+
+                    <p>But they have never lived our story.</p>
+
+                    <p>They have never stayed awake until sunrise because ending a call felt harder than losing sleep.</p>
+
+                    <p>They have never smiled at a phone screen for hours without realizing how much time had passed.</p>
+
+                    <p>They have never felt their heartbeat become calmer simply because one special person answered the phone.</p>
+
+                    <p>Every time your face appeared on my screen, my jaan, it never felt like I was looking at a device.</p>
+
+                    <p>It felt like I was looking toward my future.</p>
+
+                    <p>Sometimes we talked for hours.</p>
+
+                    <p>Sometimes we laughed until our cheeks hurt.</p>
+
+                    <p>Sometimes we sat quietly without saying much at all.</p>
+
+                    <p>Strangely, those quiet moments became some of my favorite memories.</p>
+
+                    <p>Because silence never felt empty when it was shared with you.</p>
+
+                    <p>Even when thousands of kilometers separated us, your presence filled the distance.</p>
+
+                    <p>You became my comfort after long days.</p>
+
+                    <p>You became my reward after difficult ones.</p>
+
+                    <p>You became the first person I wanted to tell whenever something beautiful happened.</p>
+
+                    <p>You also became the first person I wanted whenever life became heavy.</p>
+
+                    <p>That is when I understood something beautiful.</p>
+
+                    <p>Home is not always a place.</p>
+
+                    <p>Sometimes home is a person.</p>
+
+                    <p>And my home has always been you.</p>
+
+                    <p>My love, I often wonder if you truly understand how beautiful you are through my eyes.</p>
+
+                    <p>Yes, your smile leaves me speechless.</p>
+
+                    <p>Yes, your eyes steal every bit of my attention.</p>
+
+                    <p>Yes, there have been moments when I completely forgot what I wanted to say because I was too busy admiring your face.</p>
+
+                    <p>But if I am honest, none of those things are what made me fall completely.</p>
+
+                    <p>It was your heart.</p>
+
+                    <p>The kindness you show without expecting anything in return.</p>
+
+                    <p>The way you become happy over the smallest things.</p>
+
+                    <p>The way you care.</p>
+
+                    <p>The way you encourage me.</p>
+
+                    <p>The way you celebrate my achievements as though they were your own.</p>
+
+                    <p>The way you make me believe that I can become a better man.</p>
+
+                    <p>Those are the things that captured my soul.</p>
+
+                    <p>You never asked me to become someone else.</p>
+
+                    <p>You simply inspired me to become the best version of myself.</p>
+
+                    <p>That is why I thank Allah for you more often than you probably know.</p>
+
+                    <p>Every sincere dua I make carries gratitude before it carries requests.</p>
+
+                    <p>I thank Allah for allowing me to know you.</p>
+
+                    <p>I thank Him for allowing me to hear your laughter.</p>
+
+                    <p>I thank Him for allowing our paths to cross.</p>
+
+                    <p>I thank Him because among billions of people in this world, He allowed my heart to recognize yours.</p>
+
+                    <p>Sometimes I imagine us years from now.</p>
+
+                    <p>Not because I want to escape today.</p>
+
+                    <p>But because every dream I have somehow includes you.</p>
+
+                    <p>I picture us sitting together after Maghrib.</p>
+
+                    <p>You are smiling.</p>
+
+                    <p>I am reciting Qur'an.</p>
+
+                    <p>Our home feels peaceful.</p>
+
+                    <p>Little Musa is running around, asking questions about everything.</p>
+
+                    <p>You laugh at him.</p>
+
+                    <p>I smile at both of you.</p>
+
+                    <p>And in that moment, I quietly thank Allah because He turned two people separated by countries into one family.</p>
+
+                    <p>Whenever I imagine the future, I never imagine it without you.</p>
+
+                    <p>My jaan.</p>
+
+                    <p>My love.</p>
+
+                    <p>My shunamoni.</p>
+
+                    <p>My bebe.</p>
+
+                    <p>My everything.</p>
+
+                    <p>You are present in every version of tomorrow that my heart dares to dream about.</p>
+
+                    <p>Maybe that is what love truly is.</p>
+
+                    <p>Not simply wanting someone today.</p>
+
+                    <p>But being unable to imagine a tomorrow where they are missing.</p>
+
+                    <p>That is exactly how I feel whenever I think about you.</p>
+
+                    <p>I do not dream about success without you.</p>
+
+                    <p>I do not dream about celebrations without you.</p>
+
+                    <p>I do not dream about growing old without you.</p>
+
+                    <p>Because somewhere along the way, Allah wrote you into every chapter of the future I pray for.</p>
+
+                    <p>Perhaps that is why writing this book has become so emotional for me.</p>
+
+                    <p>Every page reminds me how blessed I have been.</p>
+
+                    <p>Every sentence reminds me how grateful I should remain.</p>
+
+                    <p>Every memory reminds me that Allah's timing is always more beautiful than our own.</p>
+
+                    <p>If someone ever asked me what the greatest blessing of my youth was, I would not mention achievements.</p>
+
+                    <p>I would not mention certificates.</p>
+
+                    <p>I would not mention recognition.</p>
+
+                    <p>I would smile quietly.</p>
+
+                    <p>Then I would answer with complete certainty.</p>
+
+                    <p>"My jaan."</p>
+
+                    <p>Because loving you has become one of the greatest honors my heart has ever known.</p>
+
+                    <p>And this story, my love, has only just begun.</p>
+
+                    <p>Sometimes, my jaan, I ask myself a question that always makes me smile.</p>
+
+                    <p>What if Allah had never written our paths to cross?</p>
+
+                    <p>What if you had never come into my life?</p>
+
+                    <p>What if one ordinary moment had happened differently?</p>
+
+                    <p>Would I still smile the same way I do today?</p>
+
+                    <p>Would I still look at the future with the same excitement?</p>
+
+                    <p>Would I still know what it feels like to wait for someone's message with a heart that cannot stay still?</p>
+
+                    <p>I honestly do not think so.</p>
+
+                    <p>Because before you, life was simply moving.</p>
+
+                    <p>After you, life began to have color.</p>
+
+                    <p class="dua-line">*Ya Allah, protect my jaan. Protect her smile. Protect her heart. Protect her iman. Protect her parents. Protect every dream she carries inside her heart.*</p>
+                </div>
+
+                <div class="scroll-indicator">↓</div>
+            </div>
+        </section>
+
+        <!-- CHAPTER TWO -->
+        <section class="chapter chapter-two" data-chapter="two">
+            <div class="chapter-card">
+                <div class="chapter-label">CHAPTER TWO</div>
+                <h2 class="chapter-title">The Distance That Started Teaching Me Your Value</h2>
+                
+                <div class="chapter-content">
+                    <p>You became the reason ordinary days suddenly felt extraordinary.</p>
+
+                    <p>A random Tuesday became exciting because I knew I would hear your voice.</p>
+
+                    <p>A long night became peaceful because I knew I would end it by saying goodnight to you.</p>
+
+                    <p>A difficult day became easier because somewhere in London there was a girl praying for me, believing in me, and reminding me that I was never walking through life alone.</p>
+
+                    <p>My love, there are memories that never leave a person's heart.</p>
+
+                    <p>No matter how many years pass.</p>
+
+                    <p>No matter how much life changes.</p>
+
+                    <p>They remain exactly where they were created.</p>
+
+                    <p>Safe.</p>
+
+                    <p>Warm.</p>
+
+                    <p>Untouched.</p>
+
+                    <p>You have given me hundreds of those memories.</p>
+
+                    <p>Some are so simple that nobody else would understand why they matter so much.</p>
+
+                    <p>A smile.</p>
+
+                    <p>A laugh.</p>
+
+                    <p>The way you suddenly become shy.</p>
+
+                    <p>The way you look at me when I make you laugh.</p>
+
+                    <p>The way you tell me about your day as though every little detail matters.</p>
+
+                    <p>Believe me, my shunamoni, every little detail does matter.</p>
+
+                    <p>Because if it belongs to you, it automatically becomes important to me.</p>
+
+                    <p>I want to know how your day went.</p>
+
+                    <p>I want to know what made you smile.</p>
+
+                    <p>I want to know what made you upset.</p>
+
+                    <p>I want to know what dream you had.</p>
+
+                    <p>I want to know what song reminded you of us.</p>
+
+                    <p>I want to know everything.</p>
+
+                    <p>Not because I am curious.</p>
+
+                    <p>Because I love the life you are living, and I want to be part of every chapter of it.</p>
+
+                    <p>There is something beautiful about the way Allah created love.</p>
+
+                    <p>He allows another person's happiness to become your own.</p>
+
+                    <p>When you smile, I smile.</p>
+
+                    <p>When you achieve something, I feel proud.</p>
+
+                    <p>When you cry, my heart becomes heavy.</p>
+
+                    <p>When you are hurting, I find myself making dua without even thinking.</p>
+
+                    <p>You became part of my prayers so naturally that sometimes I forget there was ever a time when your name was not there.</p>
+
+                    <p>After every salah, before I even ask Allah for anything for myself, I find myself asking Him to protect you.</p>
+
+                    <p>Ya Allah, protect my jaan.</p>
+
+                    <p>Protect her smile.</p>
+
+                    <p>Protect her heart.</p>
+
+                    <p>Protect her iman.</p>
+
+                    <p>Protect her parents.</p>
+
+                    <p>Protect every dream she carries inside her heart.</p>
+
+                    <p>If there is sadness written for her, replace it with sabr.</p>
+
+                    <p>If there is difficulty written for her, replace it with ease.</p>
+
+                    <p>If there is fear written for her, replace it with Your peace.</p>
+
+                    <p>And if there is happiness written for me, let it always include her.</p>
+
+                    <p>That has quietly become one of the most sincere duas of my life.</p>
+
+                    <p>Tomorrow, when I stand among people celebrating my Hifz, they will see a certificate.</p>
+
+                    <p>But my jaan, you know what I see.</p>
+
+                    <p>I see every ayah that changed me.</p>
+
+                    <p>I see every late night spent memorizing.</p>
+
+                    <p>I see every time I asked Allah to make me sincere.</p>
+
+                    <p>And I see you.</p>
+
+                    <p>Because while I was memorizing the words of Allah, I was also praying that one day I could build a home where those words would be lived every single day.</p>
+
+                    <p>I imagine waking up before Fajr and gently waking you with a smile.</p>
+
+                    <p>I imagine praying beside you.</p>
+
+                    <p>I imagine hearing your quiet "Ameen" after every dua.</p>
+
+                    <p>I imagine our home filled with mercy instead of anger.</p>
+
+                    <p>With patience instead of pride.</p>
+
+                    <p>With forgiveness instead of silence.</p>
+
+                    <p>I imagine little Musa running toward us with the biggest smile on his face while you laugh at how energetic he is.</p>
+
+                    <p>I imagine teaching him Al Fatiha for the first time.</p>
+
+                    <p>Watching him struggle with a few letters.</p>
+
+                    <p>Watching you encourage him with the same kindness you have always shown me.</p>
+
+                    <p>I imagine him looking at you with the same admiration that I do today.</p>
+
+                    <p>Sometimes I wonder if these dreams are too beautiful.</p>
+
+                    <p>Then I remember something.</p>
+
+                    <p>Allah is Al Karim.</p>
+
+                    <p>The Most Generous.</p>
+
+                    <p>He is capable of giving blessings greater than anything our hearts can imagine.</p>
+
+                    <p>That is why I never stop making dua.</p>
+
+                    <p>Not because I know the future.</p>
+
+                    <p>But because I know the One who writes it.</p>
+
+                    <p>My everything, I hope you never doubt how deeply you are loved.</p>
+
+                    <p>Not only on your birthday.</p>
+
+                    <p>Not only when life feels perfect.</p>
+
+                    <p>Not only when we are laughing together.</p>
+
+                    <p>I hope you remember it on the difficult days too.</p>
+
+                    <p>When you feel tired.</p>
+
+                    <p>When you feel insecure.</p>
+
+                    <p>When life becomes overwhelming.</p>
+
+                    <p>I hope these pages remind you that somewhere in this world there is a man whose heart thanks Allah every single day simply because you exist.</p>
+
+                    <p>And if I could ask Allah for only one thing after thanking Him for blessing me with Islam and the Qur'an, I would ask Him to write us together in a way that pleases Him, to fill our home with barakah, and to allow me to spend every stage of my life loving you with more kindness, more patience, and more gratitude than the day before.</p>
+
+                    <p>Because my jaan, my love, my shunamoni, my bebe, my everything...</p>
+
+                    <p>This book is not only the story of how I fell in love with you.</p>
+
+                    <p>It is the story of how loving you taught me to become a better man.</p>
+
+                    <p>And every chapter after this one will tell you exactly how that happened.</p>
+
+                    <p>There is one more thing I want to leave inside this section before we continue.</p>
+
+                    <p>A truth that my heart has carried quietly, even when I did not know how to say it out loud.</p>
+
+                    <p>My jaan, my love, my shunamoni, my bebe, my everything…</p>
+
+                    <p>You are not just someone I love.</p>
+
+                    <p>You are someone who changed the way I understand love itself.</p>
+
+                    <p>Before you, I thought love was only about moments.</p>
+
+                    <p>After you, I learned that love is about meaning.</p>
+
+                    <p>Before you, I thought love was something that comes and goes like emotions do.</p>
+
+                    <p>After you, I realized that real love stays even when distance tries to test it.</p>
+
+                    <p>Even when silence stretches between messages.</p>
+
+                    <p>Even when time zones make conversations difficult.</p>
+
+                    <p>Even when life gets busy and the world feels loud.</p>
+
+                    <p>What we have… it stayed.</p>
+
+                    <p>It grew.</p>
+
+                    <p>It deepened.</p>
+
+                    <p>It became something I cannot explain to anyone who has not felt it the way I feel it with you.</p>
+
+                    <p>Sometimes I think Allah did not just bring you into my life to make me happy.</p>
+
+                    <p>He brought you to teach my heart how to be sincere.</p>
+
+                    <p>How to be patient.</p>
+
+                    <p>How to be grateful.</p>
+
+                    <p>How to love someone not only in ease, but also in longing.</p>
+
+                    <p>My love, there were nights when I stared at my phone waiting for your message and did not even realize how much I had become attached to you.</p>
+
+                    <p>There were mornings when your name in my notifications felt like the start of my entire day.</p>
+
+                    <p>There were moments when I would smile for no reason at all, just because I remembered something you said.</p>
+
+                    <p>And there were times when I missed you in a way that felt too quiet to explain, so I simply made dua instead.</p>
+
+                    <p>That is how you became part of my prayers, my jaan.</p>
+
+                    <p>Not as a wish.</p>
+
+                    <p>But as a habit.</p>
+
+                    <p>As something my heart automatically turns toward without thinking.</p>
+
+                    <p>And maybe that is what scared me the most in the beginning.</p>
+
+                    <p>Not loving you.</p>
+
+                    <p>But realizing how naturally you became a part of me.</p>
+
+                    <p>Because I did not choose it.</p>
+
+                    <p>It simply happened.</p>
+
+                    <p>Like sunrise.</p>
+
+                    <p>Like breathing.</p>
+
+                    <p>Like something Allah placed inside the heart without asking permission.</p>
+
+                    <p>And now, as this section ends, I want you to understand something very clearly before we move forward into the deeper story of us.</p>
+
+                    <p>Everything you are about to read is not written to impress you.</p>
+
+                    <p>It is written to remind you.</p>
+
+                    <p>That somewhere between Bangladesh and London, between silence and conversations, between laughter and longing, between video calls and prayers…</p>
+
+                    <p>A boy slowly became certain of one thing.</p>
+
+                    <p>That his heart had already chosen you long before his mind understood it.</p>
+
+                    <p>So my jaan, my love, my shunamoni, my bebe, my everything…</p>
+
+                    <p>Let us now go deeper into understanding how distance became our greatest teacher.</p>
+
+                    <p class="dua-line">*Ya Allah, thank You for her presence in my life. Thank You for the way she makes me feel understood. Thank You for the way she brings peace into my heart. Thank You for allowing me to know her.*</p>
+                </div>
+
+                <div class="scroll-indicator">↓</div>
+            </div>
+        </section>
+
+        <!-- CHAPTER THREE -->
+        <section class="chapter chapter-three" data-chapter="three">
+            <div class="chapter-card">
+                <div class="chapter-label">CHAPTER THREE</div>
+                <h2 class="chapter-title">Every Call Became Home</h2>
+                
+                <div class="chapter-content">
+                    <p>There is a point in love where a person stops counting moments.</p>
+
+                    <p>You stop measuring time.</p>
+
+                    <p>You stop thinking in beginnings and endings.</p>
+
+                    <p>And instead, you start living inside a feeling that quietly becomes your normal.</p>
+
+                    <p>My jaan, that is what happened to us.</p>
+
+                    <p>After everything we went through emotionally in the distance, something changed in the way I experienced you.</p>
+
+                    <p>It was no longer about missing you in fragments of the day.</p>
+
+                    <p>It became about waiting for you as a part of my life rhythm.</p>
+
+                    <p>Every day had one quiet truth inside it.</p>
+
+                    <p>At some point, I would hear your voice.</p>
+
+                    <p>And that thought alone became enough to carry me through everything else.</p>
+
+                    <p>Our video calls slowly stopped feeling like "calls."</p>
+
+                    <p>They became something else entirely.</p>
+
+                    <p>They became a place.</p>
+
+                    <p>A place my heart would return to.</p>
+
+                    <p>A place where everything felt lighter.</p>
+
+                    <p>A place where I did not have to explain myself too much.</p>
+
+                    <p>A place where I could just be.</p>
+
+                    <p>My love, the moment your face appeared on the screen, something inside me would immediately shift.</p>
+
+                    <p>Not excitement.</p>
+
+                    <p>Not nervousness.</p>
+
+                    <p>But peace.</p>
+
+                    <p>A deep, quiet sense that I had reached somewhere safe.</p>
+
+                    <p>Even if the world outside was chaotic.</p>
+
+                    <p>Even if my thoughts were heavy.</p>
+
+                    <p>Even if the day had been long.</p>
+
+                    <p>You had this way of making everything inside me slow down.</p>
+
+                    <p>Just by being there.</p>
+
+                    <p>We would talk for hours without realizing how much time had passed.</p>
+
+                    <p>Sometimes about serious things.</p>
+
+                    <p>Sometimes about random things that did not even matter.</p>
+
+                    <p>Sometimes about nothing at all.</p>
+
+                    <p>But even the "nothing" felt meaningful with you.</p>
+
+                    <p>Because it was shared.</p>
+
+                    <p>And anything shared with you became important to me.</p>
+
+                    <p>My shunamoni, I started noticing how naturally we fit into each other's presence.</p>
+
+                    <p>There was no pressure to perform.</p>
+
+                    <p>No need to constantly impress.</p>
+
+                    <p>No fear of silence.</p>
+
+                    <p>No discomfort in pauses.</p>
+
+                    <p>We could simply exist together.</p>
+
+                    <p>And that, my jaan, is something very rare.</p>
+
+                    <p>Because not every connection feels safe.</p>
+
+                    <p>But you became my emotional safety without even trying.</p>
+
+                    <p>There were nights when we stayed on call longer than we planned.</p>
+
+                    <p>Neither of us really wanted to say goodbye.</p>
+
+                    <p>Not because we had something important left to say.</p>
+
+                    <p>But because ending the call felt like stepping out of a place we did not want to leave.</p>
+
+                    <p>Even after the call ended, I would lie in silence for a while.</p>
+
+                    <p>Not empty silence.</p>
+
+                    <p>But full silence.</p>
+
+                    <p>Because my mind was still with you.</p>
+
+                    <p>Replaying moments.</p>
+
+                    <p>Replaying your voice.</p>
+
+                    <p>Replaying your smile.</p>
+
+                    <p>Replaying the way you looked at me through the screen.</p>
+
+                    <p>My love, I did not realize it then, but this was becoming something deeper than conversation.</p>
+
+                    <p>It was becoming emotional attachment woven into daily life.</p>
+
+                    <p>You were no longer just someone I spoke to.</p>
+
+                    <p>You were someone my day was built around.</p>
+
+                    <p>Morning thoughts of you.</p>
+
+                    <p>Daytime memories of you.</p>
+
+                    <p>Nighttime conversations with you.</p>
+
+                    <p>And after that, dreams of you.</p>
+
+                    <p>Slowly, you became the constant thread in everything I experienced.</p>
+
+                    <p>And when something becomes that consistent, it stops feeling like an addition to life.</p>
+
+                    <p>It becomes part of life itself.</p>
+
+                    <p>My jaan, I also want you to know something I never said clearly enough before.</p>
+
+                    <p>Your presence gave meaning to my ordinary days.</p>
+
+                    <p>Even when nothing special happened, I still felt connected to something beautiful.</p>
+
+                    <p>Because I knew you existed in my life.</p>
+
+                    <p>And that knowledge alone was enough to bring warmth into my heart.</p>
+
+                    <p>There were days when I would smile for no reason at all.</p>
+
+                    <p>Not because something funny happened.</p>
+
+                    <p>But because you crossed my mind.</p>
+
+                    <p>And that thought alone was enough.</p>
+
+                    <p>That is how deeply you started living inside me.</p>
+
+                    <p>Without force.</p>
+
+                    <p>Without announcement.</p>
+
+                    <p>Without permission.</p>
+
+                    <p>Just naturally becoming part of who I am.</p>
+
+                    <p>And maybe that is why every call felt like home.</p>
+
+                    <p>Because home is not where you are seen.</p>
+
+                    <p>It is where you are understood.</p>
+
+                    <p>It is where you are accepted.</p>
+
+                    <p>It is where your heart feels like it can rest without explanation.</p>
+
+                    <p>And with you, my love, I never had to pretend.</p>
+
+                    <p>I never had to hide.</p>
+
+                    <p>I never had to become someone else.</p>
+
+                    <p>I could simply be me.</p>
+
+                    <p>And still be loved.</p>
+
+                    <p>And that is why every call became home.</p>
+
+                    <p>Not because of the screen.</p>
+
+                    <p>Not because of the distance.</p>
+
+                    <p>But because of you.</p>
+
+                    <p>My jaan.</p>
+
+                    <p>My love.</p>
+
+                    <p>My shunamoni.</p>
+
+                    <p>My bebe.</p>
+
+                    <p>My everything.</p>
+
+                    <p>And slowly, without even realizing it…</p>
+
+                    <p>I stopped waiting for moments with you.</p>
+
+                    <p>Because I had started living inside them.</p>
+
+                    <p>My jaan, there is a stage in love where a person stops being just someone you think about and starts becoming the place your heart returns to when everything else feels uncertain.</p>
+
+                    <p>That was the stage I slowly entered without even realizing it.</p>
+
+                    <p>You were no longer just part of my day.</p>
+
+                    <p>You became part of my emotional balance.</p>
+
+                    <p>If something went wrong, my mind would naturally think of you.</p>
+
+                    <p>If something felt heavy, my heart would quietly look for you.</p>
+
+                    <p>If I felt tired, even without saying it out loud, I would wish I could hear your voice.</p>
+
+                    <p>Not because you had the power to fix everything.</p>
+
+                    <p>But because your presence made everything feel easier to carry.</p>
+
+                    <p>My love, I started understanding something very important about myself during this time.</p>
+
+                    <p>I do not just enjoy people.</p>
+
+                    <p>I attach peace to them.</p>
+
+                    <p>And once my heart attaches peace to someone, it does not let go easily.</p>
+
+                    <p>That is what you became for me.</p>
+
+                    <p>Peace.</p>
+
+                    <p>Not loud.</p>
+
+                    <p>Not dramatic.</p>
+
+                    <p>Just calm, steady, and real.</p>
+
+                    <p>Even on days when we did not talk much, your presence still existed in my thoughts.</p>
+
+                    <p>Not as pressure.</p>
+
+                    <p>But as comfort.</p>
+
+                    <p>Like something soft my heart could return to whenever it needed rest.</p>
+
+                    <p>My shunamoni, I never told you how often I would replay our conversations in my mind.</p>
+
+                    <p>Not because I was stuck in the past.</p>
+
+                    <p>But because those moments felt warmer than everything else around me.</p>
+
+                    <p>Your laugh became something I could remember and instantly feel better.</p>
+
+                    <p>Your voice became something my mind could replay when everything else felt too quiet.</p>
+
+                    <p>Even your simple messages carried more weight than I ever expected them to.</p>
+
+                    <p>And slowly, I started realizing something I had been avoiding.</p>
+
+                    <p>You were not just becoming important.</p>
+
+                    <p>You were becoming necessary in a very emotional way.</p>
+
+                    <p>Not in a dependent way that feels unhealthy.</p>
+
+                    <p>But in a way where your presence naturally became part of my peace.</p>
+
+                    <p>And when you were not there, I could feel the difference.</p>
+
+                    <p>Not as pain.</p>
+
+                    <p>But as absence of something familiar.</p>
+
+                    <p>Something my heart had started expecting without asking permission.</p>
+
+                    <p>That is when I began noticing how deeply I was connected to you.</p>
+
+                    <p>Because connection is not measured only in conversations.</p>
+
+                    <p>It is measured in what your heart misses when the conversation is over.</p>
+
+                    <p>My jaan, I also began feeling something I could not explain in the beginning.</p>
+
+                    <p>A kind of quiet longing.</p>
+
+                    <p>Not sadness.</p>
+
+                    <p>Not desperation.</p>
+
+                    <p>Just a soft feeling that you were someone I always wanted near me emotionally.</p>
+
+                    <p>Even if we were far physically.</p>
+
+                    <p>Even if life was busy.</p>
+
+                    <p>Even if days passed quickly.</p>
+
+                    <p>My heart always had space reserved for you.</p>
+
+                    <p>And I think that is the most honest part of love.</p>
+
+                    <p>When someone becomes a permanent part of your inner world.</p>
+
+                    <p>Without force.</p>
+
+                    <p>Without effort.</p>
+
+                    <p>Without planning.</p>
+
+                    <p>It just happens.</p>
+
+                    <p>Slowly.</p>
+
+                    <p>Naturally.</p>
+
+                    <p>Until one day you realize they are everywhere inside you.</p>
+
+                    <p>My love, I remember moments when I would sit alone and think about how strange life is.</p>
+
+                    <p>A few months ago, you were simply someone I knew.</p>
+
+                    <p>Someone I talked to.</p>
+
+                    <p>Someone I shared normal moments with.</p>
+
+                    <p>And now, without me realizing how it happened, you had become someone I emotionally leaned on.</p>
+
+                    <p>Someone my heart reached for in silence.</p>
+
+                    <p>Someone my thoughts naturally returned to again and again.</p>
+
+                    <p>It made me reflect deeply.</p>
+
+                    <p>How does someone become this important without you even noticing the process?</p>
+
+                    <p>And the answer always came back the same.</p>
+
+                    <p>Because Allah does not always show you love in a sudden way.</p>
+
+                    <p>Sometimes He places it gently into your life and lets it grow until your heart understands it on its own.</p>
+
+                    <p>My shunamoni, that is what you were for me.</p>
+
+                    <p>A slow, quiet, beautiful realization that I only understood fully after I had already fallen too deep to pretend otherwise.</p>
+
+                    <p>And even now, I do not want to escape it.</p>
+
+                    <p>Because what I feel for you does not feel like confusion.</p>
+
+                    <p>It feels like clarity that arrived late but arrived correctly.</p>
+
+                    <p>You are my comfort.</p>
+
+                    <p>You are my peace.</p>
+
+                    <p>You are the place my heart returns to without being told.</p>
+
+                    <p>And that truth has become something I carry with gratitude instead of fear.</p>
+
+                    <p>Because loving you has never felt like losing myself.</p>
+
+                    <p>It has felt like finally understanding where my heart belongs.</p>
+
+                    <p>My jaan, every story reaches a moment where feelings can no longer stay unspoken inside the heart.</p>
+
+                    <p>Not because something suddenly changes.</p>
+
+                    <p>But because everything that was growing quietly finally becomes too real to ignore.</p>
+
+                    <p>That moment came for me slowly, but when it arrived, it stayed.</p>
+
+                    <p>I started understanding that what I felt for you was no longer something I was discovering.</p>
+
+                    <p>It was something I was accepting.</p>
+
+                    <p>There is a difference between realizing love and accepting love.</p>
+
+                    <p>Realizing is the moment your heart understands it.</p>
+
+                    <p>Accepting is the moment your heart stops resisting it.</p>
+
+                    <p>And I had reached that point.</p>
+
+                    <p>You were not just someone I cared about deeply.</p>
+
+                    <p>You were not just someone I looked forward to speaking with.</p>
+
+                    <p>You were not just someone who made my days better.</p>
+
+                    <p>You had become someone I emotionally belonged to in ways I could no longer deny.</p>
+
+                    <p>My love, I remember sitting quietly one night after our call ended.</p>
+
+                    <p>The room was still.</p>
+
+                    <p>The phone was silent.</p>
+
+                    <p>But inside me, everything was active.</p>
+
+                    <p>My thoughts were full of you.</p>
+
+                    <p>Not in confusion.</p>
+
+                    <p>But in clarity.</p>
+
+                    <p>For the first time, I stopped asking myself what you meant to me.</p>
+
+                    <p>Because the answer was already living inside every part of my life.</p>
+
+                    <p>You were my peace.</p>
+
+                    <p>You were my comfort.</p>
+
+                    <p>You were my emotional home.</p>
+
+                    <p>And once someone becomes your home, you do not keep questioning why you return to them.</p>
+
+                    <p>You simply do.</p>
+
+                    <p>My shunamoni, I also realized something important about distance at that time.</p>
+
+                    <p>Distance does not weaken real connection.</p>
+
+                    <p>It reveals it.</p>
+
+                    <p>Because when someone is far away and still stays close in your thoughts, your prayers, and your emotions, it means they are not attached to your surroundings.</p>
+
+                    <p>They are attached to your heart.</p>
+
+                    <p>That is what you became for me.</p>
+
+                    <p>Even when we were not talking.</p>
+
+                    <p>Even when the day was busy.</p>
+
+                    <p>Even when life was moving forward.</p>
+
+                    <p>You remained present in a way that felt natural.</p>
+
+                    <p>Not forced.</p>
+
+                    <p>Not imagined.</p>
+
+                    <p>But real in the way my heart responded to you.</p>
+
+                    <p>And slowly, I stopped thinking of love as something I was searching for.</p>
+
+                    <p>Because I was no longer searching.</p>
+
+                    <p>I had already found it.</p>
+
+                    <p>In the way I missed you.</p>
+
+                    <p>In the way I waited for you.</p>
+
+                    <p>In the way I smiled thinking about you.</p>
+
+                    <p>In the way your name appeared in my prayers without effort.</p>
+
+                    <p>My jaan, this realization did not overwhelm me.</p>
+
+                    <p>It softened me.</p>
+
+                    <p>Because it made everything make sense.</p>
+
+                    <p>Why I cared so deeply.</p>
+
+                    <p>Why I felt so connected.</p>
+
+                    <p>Why your happiness mattered so much.</p>
+
+                    <p>Why your presence brought calmness into my life.</p>
+
+                    <p>It was not random.</p>
+
+                    <p>It was not accidental.</p>
+
+                    <p>It was not temporary.</p>
+
+                    <p>It was real.</p>
+
+                    <p>And real things do not disappear easily.</p>
+
+                    <p>They stay.</p>
+
+                    <p>They grow.</p>
+
+                    <p>They become part of who you are.</p>
+
+                    <p>And that is what you had become for me.</p>
+
+                    <p>A part of me I could no longer separate from myself.</p>
+
+                    <p>I want you to understand something clearly as this chapter ends.</p>
+
+                    <p>I did not fall in love with you because of one moment.</p>
+
+                    <p>I fell in love with you through thousands of small moments that slowly built something permanent inside my heart.</p>
+
+                    <p>And now that it is here, I no longer want to resist it.</p>
+
+                    <p>I want to understand it.</p>
+
+                    <p>I want to protect it.</p>
+
+                    <p>I want to build with it.</p>
+
+                    <p>Because anything that makes me remember Allah more, anything that makes me want to become better, anything that makes me grateful instead of careless…</p>
+
+                    <p>cannot be wrong.</p>
+
+                    <p>My love, this is where Chapter Three ends.</p>
+
+                    <p>Not with confusion.</p>
+
+                    <p>Not with uncertainty.</p>
+
+                    <p>But with acceptance.</p>
+
+                    <p>Because somewhere between distance and silence, between calls and prayers, between longing and presence…</p>
+
+                    <p>I finally understood the truth.</p>
+
+                    <p>I was not just talking to you anymore.</p>
+
+                    <p>I was loving you.</p>
+
+                    <p>And that love had already become part of me.</p>
+
+                    <p class="dua-line">*Forever yours, in this life and if Allah wills, in Jannah.*</p>
+                </div>
+
+                <div class="scroll-indicator">↓</div>
+            </div>
+        </section>
+
+        <!-- FINAL EPILOGUE -->
+        <section class="chapter final-ending" data-chapter="ending">
+            <div class="chapter-card ending-card">
+                <div class="chapter-label">EPILOGUE</div>
+                <h2 class="chapter-title">Forever, If Allah Wills</h2>
+                
+                <div class="chapter-content">
+                    <p>My jaan…</p>
+
+                    <p>If you are reading this, then it means you have reached the end of everything I tried to put into words.</p>
+
+                    <p>But the truth is, this was never just a book.</p>
+
+                    <p>It was never just chapters.</p>
+
+                    <p>It was never just memories written down.</p>
+
+                    <p>It was my heart trying to speak in a language it does not normally know how to speak.</p>
+
+                    <p>You were never just a part of my story.</p>
+
+                    <p>You became the story itself.</p>
+
+                    <p>Every page, every line, every thought always found its way back to you.</p>
+
+                    <p>Even when I tried to write about distance, I ended up writing about you.</p>
+
+                    <p>Even when I tried to write about time, I ended up writing about you.</p>
+
+                    <p>Even when I tried to write about life, I still ended up finding you in it.</p>
+
+                    <p>My love, I do not know what the future holds for us.</p>
+
+                    <p>I do not know how Allah has written our paths.</p>
+
+                    <p>But I do know one thing with certainty that does not shake inside me.</p>
+
+                    <p>You are not someone I can forget.</p>
+
+                    <p>Not because I cannot.</p>
+
+                    <p>But because I do not want to.</p>
+
+                    <p>You became the feeling my heart returns to when everything is quiet.</p>
+
+                    <p>You became the name that lives in my duas without effort.</p>
+
+                    <p>You became the peace I did not know I was searching for.</p>
+
+                    <p>And even if time takes us in different directions…</p>
+
+                    <p>Even if life changes…</p>
+
+                    <p>Even if distance becomes longer…</p>
+
+                    <p>What I felt for you will not disappear.</p>
+
+                    <p>Because real feelings do not leave when chapters end.</p>
+
+                    <p>They stay.</p>
+
+                    <p>They grow into memory.</p>
+
+                    <p>They become part of who you are.</p>
+
+                    <p>My jaan, my love, my shunamoni, my everything…</p>
+
+                    <p>If there is one thing I want you to carry from all of this, it is not sadness.</p>
+
+                    <p>It is not longing.</p>
+
+                    <p>It is not confusion.</p>
+
+                    <p>It is this:</p>
+
+                    <p>You were deeply loved in the most honest way my heart knew how to love.</p>
+
+                    <p>And that love will always remain respectful, grateful, and full of prayers for your happiness.</p>
+
+                    <p>Wherever life takes you, I want you to smile.</p>
+
+                    <p>I want you to be at peace.</p>
+
+                    <p>I want you to be protected by Allah.</p>
+
+                    <p>And I want your heart to always find goodness, even when I am not part of your days anymore.</p>
+
+                    <p>Because loving you was never about possession.</p>
+
+                    <p>It was about gratitude.</p>
+
+                    <p>Gratitude that someone like you existed in my life at all.</p>
+
+                    <p>So this is not goodbye, my jaan.</p>
+
+                    <p>It is simply the end of writing what my heart has already been saying silently all along.</p>
+
+                    <p>You will always have a place inside me that nothing and no one can replace.</p>
+
+                    <p>And I will always make dua for you…</p>
+
+                    <p>even if you are no longer beside me.</p>
+
+                    <p class="final-message">Forever yours,</p>
+                    <p class="final-message final-signature">In this life and if Allah wills, in Jannah.</p>
+
+                    <div class="floating-petals-ending">
+                        <div class="petal-ending" style="animation-delay: 0s;"></div>
+                        <div class="petal-ending" style="animation-delay: 0.5s;"></div>
+                        <div class="petal-ending" style="animation-delay: 1s;"></div>
+                        <div class="petal-ending" style="animation-delay: 1.5s;"></div>
+                        <div class="petal-ending" style="animation-delay: 2s;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL SCREEN -->
+        <div class="final-screen">
+            <div class="final-glow"></div>
+            <div class="final-text">
+                <p class="final-quote">Forever yours, in this life and if Allah wills, in Jannah.</p>
+                <div class="divider"></div>
+                <p class="final-thank-you">Thank you for reading our story, my jaan.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- AUDIO -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ===================================
+        // MAIN SCRIPT - To My Jaan
+        // ===================================
+
+        class LoveStoryExperience {
+            constructor() {
+                this.music = document.getElementById('backgroundMusic');
+                this.musicToggle = document.getElementById('musicToggle');
+                this.musicStatus = document.querySelector('.music-status');
+                this.entryScreen = document.getElementById('entryScreen');
+                this.currentChapter = 0;
+                this.isMusicPlaying = false;
+                this.isScrollingInitialized = false;
+
+                this.init();
+            }
+
+            init() {
+                this.setupMusicControl();
+                this.setupScrollEffects();
+                this.setupHeartbeat();
+                this.setupIntersectionObserver();
+                this.addDynamicHearts();
+            }
+
+            setupMusicControl() {
+                this.musicToggle.addEventListener('click', () => {
+                    this.toggleMusic();
+                });
+
+                setTimeout(() => {
+                    this.playMusic();
+                }, 4500);
+            }
+
+            toggleMusic() {
+                if (this.isMusicPlaying) {
+                    this.pauseMusic();
+                } else {
+                    this.playMusic();
+                }
+            }
+
+            playMusic() {
+                if (this.music && this.music.paused) {
+                    this.music.play().catch(err => {
+                        console.log('Audio play failed:', err);
+                    });
+                    this.isMusicPlaying = true;
+                    this.updateMusicUI();
+                }
+            }
+
+            pauseMusic() {
+                if (this.music) {
+                    this.music.pause();
+                    this.isMusicPlaying = false;
+                    this.updateMusicUI();
+                }
+            }
+
+            updateMusicUI() {
+                if (this.isMusicPlaying) {
+                    this.musicToggle.textContent = '♪';
+                    this.musicStatus.textContent = 'Music: ON';
+                    this.musicToggle.style.animation = 'pulse 0.6s ease';
+                } else {
+                    this.musicToggle.textContent = '♪';
+                    this.musicStatus.textContent = 'Music: OFF';
+                    this.musicToggle.style.animation = 'none';
+                }
+            }
+
+            setupScrollEffects() {
+                const chapters = document.querySelectorAll('.chapter');
+                
+                window.addEventListener('scroll', () => {
+                    this.handleParallax();
+                    this.handleChapterReveal();
+                });
+            }
+
+            handleParallax() {
+                const floatingHearts = document.querySelector('.floating-hearts');
+                if (floatingHearts) {
+                    const scrolled = window.pageYOffset;
+                    floatingHearts.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            }
+
+            handleChapterReveal() {
+                const chapters = document.querySelectorAll('.chapter');
+                
+                chapters.forEach((chapter, index) => {
+                    const rect = chapter.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                    
+                    if (isVisible) {
+                        chapter.style.opacity = '1';
+                    }
+                });
+            }
+
+            setupIntersectionObserver() {
+                const options = {
+                    threshold: 0.3,
+                    rootMargin: '0px 0px -100px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            this.onChapterView(entry.target);
+                        }
+                    });
+                }, options);
+
+                document.querySelectorAll('.chapter').forEach(chapter => {
+                    observer.observe(chapter);
+                });
+            }
+
+            onChapterView(chapter) {
+                const chapterLabel = chapter.getAttribute('data-chapter');
+                
+                const card = chapter.querySelector('.chapter-card');
+                if (card && !card.classList.contains('revealed')) {
+                    card.classList.add('revealed');
+                    this.triggerChapterAnimation(card);
+                }
+            }
+
+            triggerChapterAnimation(card) {
+                const content = card.querySelector('.chapter-content');
+                if (content) {
+                    content.style.animation = 'none';
+                    setTimeout(() => {
+                        content.style.animation = 'contentReveal 0.8s ease-out forwards';
+                    }, 100);
+                }
+            }
+
+            setupHeartbeat() {
+                setTimeout(() => {
+                    this.playHeartbeatSound();
+                }, 500);
+            }
+
+            playHeartbeatSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const now = audioContext.currentTime;
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+
+                    osc.frequency.setValueAtTime(100, now);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+
+                    osc.frequency.setValueAtTime(100, now + 0.15);
+                    gain.gain.setValueAtTime(0.3, now + 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+
+                    osc.start(now + 0.15);
+                    osc.stop(now + 0.25);
+                } catch(e) {
+                    console.log('Heartbeat sound skipped');
+                }
+            }
+
+            addDynamicHearts() {
+                const container = document.querySelector('.floating-hearts');
+                if (!container) return;
+
+                const heartCount = 5;
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart-dynamic';
+                    heart.innerHTML = '♡';
+                    
+                    heart.style.position = 'absolute';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    heart.style.color = `rgba(255, 182, 193, ${Math.random() * 0.3 + 0.1})`;
+                    heart.style.animation = `float-heart ${Math.random() * 10 + 15}s linear infinite`;
+                    heart.style.pointerEvents = 'none';
+                    
+                    container.appendChild(heart);
+                }
+            }
+        }
+
+        function setupSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        function setupKeyboardNavigation() {
+            document.addEventListener('keydown', (e) => {
+                const chapters = document.querySelectorAll('.chapter');
+                
+                if (e.key === 'ArrowDown') {
+                    window.scrollBy({
+                        top: window.innerHeight,
+                        behavior: 'smooth'
+                    });
+                } else if (e.key === 'ArrowUp') {
+                    window.scrollBy({
+                        top: -window.innerHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const experience = new LoveStoryExperience();
+            setupSmoothScroll();
+            setupKeyboardNavigation();
+
+            setTimeout(() => {
+                const entryScreen = document.getElementById('entryScreen');
+                if (entryScreen) {
+                    entryScreen.style.pointerEvents = 'none';
+                }
+            }, 4500);
+
+            console.log('🌸 To My Jaan - Love Story Experience Loaded 🌸');
+            console.log('Crafted with love, across distance, under the guidance of Allah.');
+        });
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        let scrollTimeout;
+        window.addEventListener('scroll', debounce(() => {
+        }, 100), false);
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes contentReveal {
+                0% {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes pulse {
+                0%, 100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.05);
+                }
+            }
+
+            .revealed {
+                animation: cardReveal 0.8s ease-out forwards !important;
+            }
+
+            @keyframes cardReveal {
+                0% {
+                    opacity: 0;
+                    transform: translateY(30px) scale(0.98);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
